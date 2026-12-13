@@ -1,5 +1,9 @@
 # poe2-companion
 
+> **Made entirely by AI.** All code, data files and docs here were written by AI (Anthropic's Claude, in Claude Code, with design advice from OpenAI Codex, xAI Grok and Google Antigravity). The repo owner takes no credit for it; they asked for it and shared it. Review it before you rely on it.
+>
+> **Not a fork.** No code was copied from another project. It *uses data* from the sources listed under Credits (GGG's official tree export, public build guides, and NeverSink's filter, which you download yourself).
+
 A second-monitor helper for **Path of Exile 2 (1.0)** on Linux. It watches the game's own log file and your clipboard, and shows live, on a page you keep open next to the game:
 
 - **Where you are** (zone, act, level) and what to do in that zone
