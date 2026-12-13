@@ -1,4 +1,4 @@
-# poe2-companion
+# poe2-sidecar
 
 **Built for one build: Essence Drain + Contagion Lich (Witch), Path of Exile 2 patch 1.0**, following the [ConquestCapped 1.0 guide](https://conquestcapped.com/guides/path-of-exile-2/essence-drain-lich-build/) with support gems from the [Mobalytics 1.0 starter guide](https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit). The passive tree path, gem steps, item scoring, endgame gear targets and loot filter highlights are all for that build. Playing something else? The zone notes, log tracking and item comparison still work, but you'd need your own build file (see "Other builds" below).
 
@@ -25,16 +25,16 @@ It is **observational only**: it reads `Client.txt` and text you copy. It never 
 
 ## Run
 ```
-git clone https://github.com/ghutrot/poe2-companion.git
-cd poe2-companion
-bin/poe2-companion            # start the server and open the panel
-bin/poe2-companion restart    # after updating
-bin/poe2-companion stop
+git clone https://github.com/ghutrot/poe2-sidecar.git
+cd poe2-sidecar
+bin/poe2-sidecar              # start the server and open the panel
+bin/poe2-sidecar restart      # after updating
+bin/poe2-sidecar stop
 ```
 The server listens on `127.0.0.1:8765` only. If your game log isn't at the default Steam path, run the server yourself:
 `python3 src/companion.py --log "/path/to/Path of Exile 2/logs/Client.txt"`.
 
-Your ticks, saved gear and resistances are stored per character in `~/.local/state/poe2-companion/`.
+Your ticks, saved gear and resistances are stored per character in `~/.local/state/poe2-companion/` (the tool's original working name).
 
 ### Put the panel on your second monitor (Hyprland, optional)
 Chromium app windows for 127.0.0.1 get the class `chrome-127.0.0.1__-Default`. With Omarchy's Lua config:

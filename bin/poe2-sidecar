@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Start the companion server (if not already running) and open the panel on DP-2.
+#   poe2-companion            start (or just reopen the window)
+#   poe2-companion restart    stop everything, clear the panel's browser cache, start again
+#   poe2-companion stop       stop the server and close the panel
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+port="${POE2_COMPANION_PORT:-8765}"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/poe2-companion"
+mkdir -p "$state"
+
+stop() {
+  for f in server.pid window.pid; do
+    if [[ -f "$state/$f" ]]; then
+      kill "$(cat "$state/$f")" 2>/dev/null || true
+      rm -f "$state/$f"
+    fi
+  done
+  sleep 1
+}
+
+case "${1:-start}" in
+  stop) stop; exit 0 ;;
+  restart) stop; rm -rf "$state/chromium/Default/Cache" "$state/chromium/Default/Code Cache" ;;
+  start) ;;
+  *) echo "usage: $0 [start|restart|stop]"; exit 1 ;;
+esac
+
+if ! curl -s -o /dev/null "http://127.0.0.1:$port/state"; then
+  setsid python3 "$here/src/companion.py" --port "$port" >"$state/server.log" 2>&1 &
+  echo $! >"$state/server.pid"
+  for _ in $(seq 20); do curl -s -o /dev/null "http://127.0.0.1:$port/state" && break; sleep 0.25; done
+fi
+if [[ -f "$state/window.pid" ]] && kill -0 "$(cat "$state/window.pid")" 2>/dev/null; then
+  exit 0  # already open
+fi
+# Own profile dir so the window never mixes with your normal browser.
+setsid chromium --app="http://127.0.0.1:$port/" \
+  --user-data-dir="$state/chromium" >/dev/null 2>&1 &
+echo $! >"$state/window.pid"
