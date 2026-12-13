@@ -1,0 +1,53 @@
+#===============================================================================================================
+# Lich (Essence Drain + Contagion) leveling highlights, by poe2-companion
+# These blocks sit ABOVE NeverSink's filter and only apply in the campaign (area level 64 and below).
+# Maps and endgame use NeverSink's own rules unchanged.
+#   Big purple + sound : wands/staves with the mods NeverSink flags as +spell levels ("of Grief", "of the Wizard")
+#   Purple border      : magic/rare wands and foci (your weapon slots)
+#   Blue border        : rare pure energy shield armour (your defence)
+#   Teal border        : rare rings, amulets, belts (resistances)
+#===============================================================================================================
+
+Show # Lich: +spell level wands/staves
+	AreaLevel <= 64
+	Rarity Magic Rare
+	Class == "Wands" "Staves"
+	HasExplicitMod >=1 "of Grief" "of the Wizard"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 100 255 255
+	SetBackgroundColor 90 20 130 255
+	PlayAlertSound 1 300
+	PlayEffect Purple
+	MinimapIcon 0 Purple Star
+
+Show # Lich: wands and foci
+	AreaLevel <= 64
+	Rarity Magic Rare
+	Class == "Wands" "Foci"
+	SetFontSize 40
+	SetBorderColor 176 106 217 255
+	SetBackgroundColor 40 10 55 230
+	MinimapIcon 1 Purple Circle
+
+Show # Lich: rare pure energy shield armour
+	AreaLevel <= 64
+	Rarity Rare
+	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	BaseEnergyShield > 0
+	BaseArmour 0
+	BaseEvasion 0
+	SetFontSize 40
+	SetBorderColor 90 160 255 255
+	SetBackgroundColor 10 25 60 230
+	MinimapIcon 1 Blue Circle
+
+Show # Lich: rare jewellery for resistances
+	AreaLevel <= 64
+	Rarity Rare
+	Class == "Rings" "Amulets" "Belts"
+	SetFontSize 40
+	SetBorderColor 0 200 180 255
+	SetBackgroundColor 0 40 40 230
+	MinimapIcon 1 Cyan Circle
+

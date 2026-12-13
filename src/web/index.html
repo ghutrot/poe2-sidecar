@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PoE2 Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="who">Waiting for the game log…</div>
+  <div id="where"></div>
+  <div id="points"></div>
+</header>
+<main>
+  <section id="now" class="card wide">
+    <h2>Now</h2>
+    <div id="next-row"><span id="next-step"></span> <button id="next-done" hidden>Done ✓</button></div>
+    <div class="muted">The game log can't show gems or items, so tick steps yourself: click Done or click a step below.</div>
+    <h3 id="zone-title"></h3>
+    <ul id="zone-do"></ul>
+    <div id="zone-src" class="muted"></div>
+  </section>
+  <section class="card wide" id="item-card">
+    <h2>Item check <span class="muted">hover an item in game, press Ctrl+C</span></h2>
+    <div id="item"></div>
+    <div id="res"></div>
+    <div id="worn" class="muted"></div>
+  </section>
+  <section class="card wide" id="tree-card">
+    <h2>Passive tree <span id="tree-sub" class="muted"></span></h2>
+    <div id="tree-wrap">
+      <canvas id="tree"></canvas>
+      <div id="tree-side">
+        <h3>Next points</h3>
+        <ol id="next-nodes"></ol>
+        <div id="tree-tip" class="muted"></div>
+        <div class="muted legend"><span class="dot g"></span>planned, taken <span class="dot y"></span>next <span class="dot o"></span>later in the plan <span class="dot i"></span>attribute: Intelligence</div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Build steps</h2>
+    <ul id="steps"></ul>
+  </section>
+  <section class="card">
+    <h2>Notable milestones</h2>
+    <ol id="passives"></ol>
+    <h3>+2 point books</h3>
+    <ul id="books"></ul>
+  </section>
+  <section class="card">
+    <h2>Gear priorities</h2>
+    <ul id="gear"></ul>
+  </section>
+  <section class="card">
+    <h2>Recent</h2>
+    <ul id="events"></ul>
+  </section>
+</main>
+<script src="tree.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

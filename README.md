@@ -1,0 +1,62 @@
+# poe2-companion
+
+A second-monitor helper for **Path of Exile 2 (1.0)** on Linux. It watches the game's own log file and your clipboard, and shows live, on a page you keep open next to the game:
+
+- **Where you are** (zone, act, level) and what to do in that zone
+- **Build steps**: which gems and supports to get, unlocked by your level and the zones you've reached
+- **Passive tree**: the real 1.0 tree with your next points highlighted (attribute points in blue)
+- **+2 passive point books** to pick up, with a reminder in the right zone
+- **Item checker**: hover an item in game, press **Ctrl+C**, and get UPGRADE / SIDEGRADE / KEEP CURRENT / KEEP FOR LATER against what you're wearing, with every stat you gain and lose, resistances counted against your totals and the 75% cap, and how close the item is to the build's endgame target
+- An optional **loot filter**: NeverSink's filter with build highlights on top
+
+It is **observational only**: it reads `Client.txt` and text you copy. It never sends input to the game and never reads game memory. Not affiliated with or endorsed by Grinding Gear Games.
+
+The included build is an **Essence Drain + Contagion Lich (Witch)**. Zone notes, log tracking and the item checker work for anyone; the tree path, gem steps and item weights come from the build file (`data/builds/ed-lich.yaml`), so another build needs its own file.
+
+## Requirements
+- Linux with Wayland (developed on Arch/Omarchy + Hyprland), PoE2 through Steam/Proton
+- Python 3.11+ and PyYAML (`sudo pacman -S python-yaml`, or `pip install pyyaml`)
+- Chromium (the panel opens as an app window) and `wl-clipboard` (for the item checker)
+
+## Run
+```
+git clone https://github.com/ghutrot/poe2-companion.git
+cd poe2-companion
+bin/poe2-companion            # start the server and open the panel
+bin/poe2-companion restart    # after updating
+bin/poe2-companion stop
+```
+The server listens on `127.0.0.1:8765` only. If your game log isn't at the default Steam path, run the server yourself:
+`python3 src/companion.py --log "/path/to/Path of Exile 2/logs/Client.txt"`.
+
+Your ticks, saved gear and resistances are stored per character in `~/.local/state/poe2-companion/`.
+
+### Put the panel on your second monitor (Hyprland, optional)
+Chromium app windows for 127.0.0.1 get the class `chrome-127.0.0.1__-Default`. With Omarchy's Lua config:
+```lua
+o.window("^chrome-127\\.0\\.0\\.1__-Default$", { workspace = "11 silent" })  -- your second monitor's workspace
+```
+
+## Using it
+- **Build steps** can't be seen in the log (it has no gem or item events), so click **Done** or click a step when you've done it.
+- **Item checker**: copy each item you're wearing once and click **I'm wearing this** (or **slot is empty**). Then Ctrl+C anything you find. Enter your real resistances from the Character screen for exact verdicts.
+- **Passive points**: level − 1, plus books you tick. If it doesn't match the game, use **+/−**.
+
+## Updating data
+- **Passive tree** (after a GGG tree update): download `data.json` from [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), then `python3 src/build_tree.py data.json --commit <sha>`.
+- **Loot filter**: download a filter from [NeverSink's PoE2 filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2), then
+  `python3 src/make_filter.py "NeverSink's filter 2 - 1-REGULAR.filter"`. It is written to the game's filter folder in the Proton prefix; pick it in Options → UI.
+- Facts in `data/campaign.yaml` carry a source and `verified_1_0`; unverified ones show a warning on the panel.
+
+## Tests
+`python3 -m unittest tests/test_companion.py`
+
+## Credits
+- Passive tree data: Grinding Gear Games' official [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export) (1.0.0 preview).
+- Build and leveling plan: [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/essence-drain-lich-build/) and [Mobalytics](https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit) 1.0 guides. The passive path is a shortest route through the guide's notables, not the author's exact tree.
+- Loot filter base: [NeverSink](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (not included; downloaded by you).
+
+Path of Exile is a trademark of Grinding Gear Games. This project is unofficial.
+
+## License
+MIT. See `LICENSE`.

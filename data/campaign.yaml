@@ -1,0 +1,122 @@
+# Campaign facts shared by every build.
+# src codes: CC = ConquestCapped Witch leveling (1.0, 2026-12-12)
+#            LK = Lechkolion/poe2-leveling-overlay README (version not stated)
+#            PD = poe2db.tw quest page (version not stated)
+#            mem = from memory of earlier patches, NOT checked against 1.0
+# verified_1_0: true only when a 1.0-dated source says it (or the user saw it in game).
+# Zone order inside an act is a best guess (mem) until the log records the real order.
+
+acts:
+  - act: 1
+    zones:
+      - name: The Riverbank
+        do: ["Kill the Bloated Miller at the end", "Go to Clearfell Encampment"]
+        src: mem
+        verified_1_0: false
+      - name: Clearfell Encampment
+        town: true
+        do: ["Talk to Renly and the NPCs; collect quest rewards"]
+        src: mem
+        verified_1_0: false
+      - name: Clearfell
+        do: ["Kill Beira of the Rotten Pack (+10% cold resistance)", "Witch: Unearth on the wolf corpses", "Find the way to Mud Burrow and the Grelwood"]
+        rewards: [{what: "+10% Cold Resistance", res: {cold_res: 10}, src: CC, verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: Mud Burrow
+        do: ["Kill The Devourer", "Cut Contagion from the uncut gem (guide)"]
+        src: CC
+        verified_1_0: true
+      - name: The Grelwood
+        do: ["Unlock the waypoint", "Continue to the Red Vale"]
+        src: mem
+        verified_1_0: false
+      - name: The Red Vale
+        do: ["Activate the obelisks", "Kill the Rust King", "Then cut Essence Drain from the level-3 uncut gem (guide)"]
+        src: CC
+        verified_1_0: true
+      - name: The Grim Tangle
+        do: ["Continue to the Cemetery of the Eternals"]
+        src: mem
+        verified_1_0: false
+      - name: Cemetery of the Eternals
+        do: ["Open the Mausoleum of the Praetor and the Tomb of the Consort"]
+        src: mem
+        verified_1_0: false
+      - name: Mausoleum of the Praetor
+        do: ["Kill Draven, the Eternal Praetor"]
+        src: mem
+        verified_1_0: false
+      - name: Tomb of the Consort
+        do: ["Kill Asinia, the Praetor's Consort"]
+        src: mem
+        verified_1_0: false
+      - name: Hunting Grounds
+        do: ["Optional: kill The Crowbell for +2 passive points"]
+        rewards: [{what: "+2 passive points (CC/LK say weapon-set points)", book: true, weapon_set: true, src: "CC, LK", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: Freythorn
+        do: ["Kill The King in the Mists"]
+        rewards: [{what: "+30 Spirit", src: "CC, PD", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: Ogham Farmlands
+        do: ["Find Una's Lute and bring it to Una (The Lost Lute)"]
+        rewards: [{what: "Book of Specialisation: +2 passive points (weapon-set per CC/LK)", book: true, weapon_set: true, src: "CC, LK", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: Ogham Village
+        do: ["Kill the Executioner", "Continue to the Manor Ramparts"]
+        src: mem
+        verified_1_0: false
+      - name: The Manor Ramparts
+        do: ["Pick up the level-5 uncut gem quest reward (guide uses it for Bonestorm)"]
+        src: CC
+        verified_1_0: true
+      - name: Ogham Manor
+        do: ["Kill Candlemass, the Living Rite (+20 life)", "Kill Count Geonor to finish Act 1"]
+        rewards: [{what: "+20 Maximum Life", src: PD, verified_1_0: false}]
+        src: PD
+        verified_1_0: false
+
+  - act: 2
+    zones:
+      - name: Keth
+        do: ["Optional: kill Kabala, Constrictor Queen (+2 passive points, Kabala Clan Relic)"]
+        rewards: [{what: "+2 passive points (weapon-set per CC/LK)", book: true, weapon_set: true, src: "CC, LK", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: The Bone Pits
+        do: ["Find the Sun Clan Relic"]
+        src: CC
+        verified_1_0: true
+      - name: Valley of the Titans
+        do: ["Place both relics at the altar", "Pick: 30% increased Charm Charges gained (guide)"]
+        src: CC
+        verified_1_0: true
+      - name: Deshar
+        do: ["Deliver the Final Letter to Shambrin (Tradition's Toll)"]
+        rewards: [{what: "Book of Specialisation: +2 passive points (weapon-set per CC/LK)", book: true, weapon_set: true, src: "CC, LK", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: The Spires of Deshar
+        do: ["Click the Sisters of Garukhan shrine (+10% lightning resistance)"]
+        rewards: [{what: "+10% Lightning Resistance", res: {lightning_res: 10}, src: "CC, PD", verified_1_0: true}]
+        src: CC
+        verified_1_0: true
+      - name: Traitor's Passage
+        do: ["Kill Balbala, the Traitor: Balbala's Barya opens your first Ascendancy (2 points)"]
+        src: "LK (CC places it in the Trial of the Sekhemas)"
+        verified_1_0: false
+
+# Later +2 sources (both CC and LK unless noted). Zone pages get added as the user reaches them.
+later_books:
+  - {act: 3, zone: Jungle Ruins, what: "Mighty Silverfist"}
+  - {act: 3, zone: Aggorat, what: "Sacrificial Heart"}
+  - {act: 4, zone: "Journey's End", what: "Dark Mists"}
+  - {act: 4, zone: Halls of the Dead, what: "Yama the White (CC only)"}
+  - {act: 5, zone: The Grand Arena, what: "Dear Veronica (CC only)"}
+  - {act: 5, zone: Den of Pleasure, what: "Theater of Flesh (CC only)"}
+  - {act: 6, zone: "Oriana's Dream", what: "Oriana, the Fractured (CC only)"}
+  - {act: 6, zone: The Ziggurat Refuge, what: "Doryani, after the final boss (CC only)"}

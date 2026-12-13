@@ -1,0 +1,577 @@
+{
+ "source": {
+  "repo": "grindinggear/poe2-skilltree-export",
+  "commit": "73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18"
+ },
+ "class": "Witch",
+ "start": "54447",
+ "method": "shortest path between guide notables (no guide PoB available)",
+ "problems": [],
+ "order": [
+  {
+   "id": "4739",
+   "name": "Spell Damage",
+   "stats": [
+    "10% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Raw Power"
+  },
+  {
+   "id": "18845",
+   "name": "Spell Damage",
+   "stats": [
+    "10% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Raw Power"
+  },
+  {
+   "id": "1755",
+   "name": "Spell Damage",
+   "stats": [
+    "8% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Raw Power"
+  },
+  {
+   "id": "41965",
+   "name": "Spell Damage",
+   "stats": [
+    "8% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Raw Power"
+  },
+  {
+   "id": "51184",
+   "name": "Raw Power",
+   "stats": [
+    "20% increased Spell Damage",
+    "+10 to Intelligence"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Raw Power"
+  },
+  {
+   "id": "47555",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "39886",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "56935",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "57710",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "53975",
+   "name": "Spell Damage",
+   "stats": [
+    "10% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "33254",
+   "name": "Spell Damage",
+   "stats": [
+    "10% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "55104",
+   "name": "Spell Damage",
+   "stats": [
+    "10% increased Spell Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "19125",
+   "name": "Potent Incantation",
+   "stats": [
+    "30% increased Spell Damage",
+    "5% reduced Cast Speed"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Potent Incantation"
+  },
+  {
+   "id": "29502",
+   "name": "Cast Speed",
+   "stats": [
+    "3% increased Cast Speed"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Practiced Signs"
+  },
+  {
+   "id": "36302",
+   "name": "Practiced Signs",
+   "stats": [
+    "8% increased Cast Speed"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Practiced Signs"
+  },
+  {
+   "id": "47307",
+   "name": "Cast Speed",
+   "stats": [
+    "3% increased Cast Speed"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Pure Energy"
+  },
+  {
+   "id": "2254",
+   "name": "Pure Energy",
+   "stats": [
+    "30% increased maximum Energy Shield",
+    "+10 to Intelligence"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Pure Energy"
+  },
+  {
+   "id": "34058",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "59376",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "46358",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "30979",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "44733",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "29432",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "4061",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "27491",
+   "name": "Heavy Buffer",
+   "stats": [
+    "40% increased maximum Energy Shield",
+    "5% of Damage taken bypasses Energy Shield"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Heavy Buffer"
+  },
+  {
+   "id": "60230",
+   "name": "Elemental Damage",
+   "stats": [
+    "8% increased Elemental Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Principal Infusion"
+  },
+  {
+   "id": "55909",
+   "name": "Infused Spell Damage",
+   "stats": [
+    "15% increased Spell Damage if you have consumed an Elemental Infusion Recently"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Principal Infusion"
+  },
+  {
+   "id": "64046",
+   "name": "Principal Infusion",
+   "stats": [
+    "30% increased Elemental Infusion duration",
+    "Remnants can be collected from 30% further away"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Principal Infusion"
+  },
+  {
+   "id": "39037",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "11672",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "47177",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "39987",
+   "name": "Chaos Damage and Duration",
+   "stats": [
+    "7% increased Chaos Damage",
+    "5% increased Skill Effect Duration"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "18913",
+   "name": "Chaos Damage and Duration",
+   "stats": [
+    "7% increased Chaos Damage",
+    "5% increased Skill Effect Duration"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "12419",
+   "name": "Chaos Damage and Duration",
+   "stats": [
+    "7% increased Chaos Damage",
+    "5% increased Skill Effect Duration"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "56063",
+   "name": "Lingering Horror",
+   "stats": [
+    "29% increased Chaos Damage",
+    "15% increased Skill Effect Duration"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Lingering Horror"
+  },
+  {
+   "id": "48030",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Melding"
+  },
+  {
+   "id": "62436",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Melding"
+  },
+  {
+   "id": "3215",
+   "name": "Melding",
+   "stats": [
+    "40% increased maximum Energy Shield",
+    "10% reduced maximum Mana"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Melding"
+  },
+  {
+   "id": "22691",
+   "name": "Energy Shield Delay",
+   "stats": [
+    "6% faster start of Energy Shield Recharge"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Mana Blessing"
+  },
+  {
+   "id": "61027",
+   "name": "Mana Blessing",
+   "stats": [
+    "+20 to maximum Mana",
+    "20% increased Mana Regeneration Rate"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Mana Blessing"
+  },
+  {
+   "id": "517",
+   "name": "Stun and Ailment Threshold from Energy Shield",
+   "stats": [
+    "Add 8% of maximum Energy Shield to your Stun Threshold",
+    "Add 8% of maximum Energy Shield to your Ailment Threshold"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Dampening Shield"
+  },
+  {
+   "id": "9642",
+   "name": "Dampening Shield",
+   "stats": [
+    "28% increased maximum Energy Shield",
+    "Add 12% of maximum Energy Shield to your Stun Threshold",
+    "Add 12% of maximum Energy Shield to your Ailment Threshold"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Dampening Shield"
+  },
+  {
+   "id": "36994",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  },
+  {
+   "id": "7424",
+   "name": "Energy Shield",
+   "stats": [
+    "15% increased maximum Energy Shield"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  },
+  {
+   "id": "11679",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Void"
+  },
+  {
+   "id": "15885",
+   "name": "Attribute",
+   "stats": [
+    "+5 to any Attribute"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": true,
+   "toward": "Void"
+  },
+  {
+   "id": "12367",
+   "name": "Chaos Damage",
+   "stats": [
+    "13% increased Chaos Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  },
+  {
+   "id": "36358",
+   "name": "Chaos Damage",
+   "stats": [
+    "13% increased Chaos Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  },
+  {
+   "id": "19112",
+   "name": "Chaos Damage",
+   "stats": [
+    "13% increased Chaos Damage"
+   ],
+   "notable": false,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  },
+  {
+   "id": "3492",
+   "name": "Void",
+   "stats": [
+    "29% increased Chaos Damage",
+    "Enemies you Curse have -3% to Chaos Resistance"
+   ],
+   "notable": true,
+   "keystone": false,
+   "attribute": false,
+   "toward": "Void"
+  }
+ ]
+}

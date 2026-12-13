@@ -1,0 +1,113 @@
+# Essence Drain + Contagion Lich (Witch).
+# Source: ConquestCapped 1.0 Witch leveling (2026-12-12) and Lich guide (2026-12-13).
+# A step is READY when every condition holds: min_level and/or after_zone (zone seen in the log).
+# The user ticks steps done in the panel.
+
+name: Essence Drain Contagion Lich
+class: Witch
+guide: https://conquestcapped.com/guides/path-of-exile-2/essence-drain-lich-build/
+
+steps:
+  - id: chaos-bolt
+    text: "Use Chaos Bolt for single targets"
+    min_level: 1
+  - id: flame-wall
+    text: "Cut Flame Wall from your first uncut gem. Cast it, then fire Chaos Bolt through it"
+    min_level: 1
+  - id: unearth
+    text: "Use Unearth on corpses for bone minions"
+    min_level: 2
+  - id: skeletal-sniper
+    text: "Get Skeletal Sniper at Clearfell camp"
+    after_zone: Clearfell Encampment
+  - id: contagion
+    text: "Cut Contagion from the uncut gem; it replaces Unearth"
+    after_zone: Mud Burrow
+  - id: support-contagion
+    text: "Put Magnified Area I on Contagion (Mobalytics 1.0 guide)"
+    after_zone: Mud Burrow
+  - id: support-unleash
+    text: "When you get another support gem: Unleash on Contagion"
+    after_zone: Mud Burrow
+  - id: essence-drain
+    text: "After the Rust King: cut Essence Drain from the level-3 uncut gem"
+    after_zone: The Red Vale
+  - id: switch-ed
+    text: "Switch to the main combo: Contagion first, then Essence Drain on a target inside it"
+    min_level: 6
+    after_zone: The Red Vale
+  - id: support-ed
+    text: "Supports on Essence Drain: Swift Affliction and Chain (Zenith is stronger but needs >90% mana when it hits)"
+    after_zone: The Red Vale
+  - id: bonestorm
+    text: "Cut Bonestorm from the level-5 uncut gem for bosses (Lich guide)"
+    after_zone: The Manor Ramparts
+  - id: boss-rotation
+    text: "Boss rotation: Despair curse, Essence Drain, Contagion, then Chaos Bolt to stack Wither"
+    min_level: 10
+
+passives:
+  # Notables to path toward, in order. MVP 2 turns this into node-by-node steps.
+  direction: "From the Witch start, take small spell/chaos damage nodes toward these"
+  milestones:
+    - {notable: Raw Power, by: "Act 1"}
+    - {notable: Potent Incantation, by: "Act 1-2"}
+    - {notable: Practiced Signs, by: "Act 2-3"}
+    - {notable: Pure Energy, by: "Act 2 (energy shield)"}
+    - {notable: Heavy Buffer, by: "Act 2 (energy shield)"}
+    - {notable: Principal Infusion, by: "Act 2 (~30 points)"}
+    - {notable: Lingering Horror, by: "Act 2 (~30 points)"}
+    - {notable: Melding, by: "Act 2 (~30 points)"}
+    - {notable: Mana Blessing, by: "Act 3 (~45 points)"}
+    - {notable: Dampening Shield, by: "Act 3 (~45 points)"}
+    - {notable: Void, by: "Act 3 (~45 points)"}
+
+gear:
+  - {slot: Weapon, want: "Wand with +levels to chaos spells (Withered Wand early; Lesser Iron Rune via Artificer's Orb)"}
+  - {slot: Offhand, want: "Focus with +levels to chaos spells and energy shield (Threaded Light in the campaign)"}
+  - {slot: Body, want: "Energy shield + resistances (Enfolding Dawn in the campaign)"}
+  - {slot: Weapon set 2, want: "Chiming Staff for Sigil of Power"}
+  - {slot: Any, want: "Cap fire/cold/lightning resistance at 75% before maps; then chaos resistance"}
+  - {slot: Amulet, want: "Prism of Belief (+3 to Essence Drain) is a cheap big upgrade"}
+
+# Item checker weights (src/items.py). Points per unit of each stat. Tune here.
+# Skill levels dominate on purpose: +1 level to chaos spells beats almost any other mod for this build.
+item_weights:
+  chaos_spell_levels: 40
+  spell_levels: 35
+  essence_drain_levels: 25
+  chaos_damage: 1.2
+  dot_damage: 1.2
+  spell_damage: 0.8
+  spell_damage_more: 1.0
+  cast_speed: 1.0
+  duration: 0.3
+  energy_shield: 0.6
+  flat_es: 0.6
+  pct_es: 0.8
+  es_recharge_start: 0.5
+  es_recharge_rate: 0.4
+  # Resistances are scored on what a swap does to YOUR totals (cap 75%):
+  res_uncapped: 0.9      # per % of fire/cold/lightning gained or lost below the cap
+  chaos_res_uncapped: 0.7
+  res_overcap: 0.05      # per % above the cap (a small buffer only)
+  life: 0.3
+  mana: 0.2
+  int: 0.2
+  spirit: 0.5
+  move_speed: 2.0
+
+# Endgame target per slot (src/items.py "fit"). From the guide's gear priorities:
+# +levels to chaos spells on weapon/offhand, pure energy shield armour, capped resistances,
+# Prism of Belief amulet, Chiming Staff for Sigil of Power. "res" = any resistance.
+targets:
+  Weapon:       {want: [chaos_spell_levels, spell_levels, chaos_damage, dot_damage, cast_speed], class: Wands}
+  Offhand:      {want: [chaos_spell_levels, spell_levels, energy_shield, pct_es, cast_speed], class: Foci}
+  Body:         {want: [pure_es, pct_es, flat_es, life, res]}
+  Helmet:       {want: [pure_es, pct_es, flat_es, res]}
+  Gloves:       {want: [pure_es, flat_es, res]}
+  Boots:        {want: [move_speed, pure_es, flat_es, res]}
+  Amulet:       {want: [spell_levels, chaos_spell_levels, essence_drain_levels, flat_es, res], unique: Prism of Belief}
+  Ring:         {want: [res, chaos_res, flat_es, mana]}
+  Belt:         {want: [res, life, flat_es]}
+  Weapon set 2: {want: [chaos_spell_levels, spell_levels], base: Chiming Staff}
