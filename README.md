@@ -1,5 +1,7 @@
 # poe2-companion
 
+**Built for one build: Essence Drain + Contagion Lich (Witch), Path of Exile 2 patch 1.0**, following the [ConquestCapped 1.0 guide](https://conquestcapped.com/guides/path-of-exile-2/essence-drain-lich-build/) with support gems from the [Mobalytics 1.0 starter guide](https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit). The passive tree path, gem steps, item scoring, endgame gear targets and loot filter highlights are all for that build. Playing something else? The zone notes, log tracking and item comparison still work, but you'd need your own build file (see "Other builds" below).
+
 > **Made entirely by AI.** All code, data files and docs here were written by AI (Anthropic's Claude, in Claude Code, with design advice from OpenAI Codex, xAI Grok and Google Antigravity). The repo owner takes no credit for it; they asked for it and shared it. Review it before you rely on it.
 >
 > **Not a fork, but not an original idea either.** No code was copied from another project, but the ideas come from existing community tools (see "Ideas borrowed from" below). It *uses data* from the sources listed under Credits.
@@ -15,7 +17,6 @@ A second-monitor helper for **Path of Exile 2 (1.0)** on Linux. It watches the g
 
 It is **observational only**: it reads `Client.txt` and text you copy. It never sends input to the game and never reads game memory. Not affiliated with or endorsed by Grinding Gear Games.
 
-The included build is an **Essence Drain + Contagion Lich (Witch)**. Zone notes, log tracking and the item checker work for anyone; the tree path, gem steps and item weights come from the build file (`data/builds/ed-lich.yaml`), so another build needs its own file.
 
 ## Requirements
 - Linux with Wayland (developed on Arch/Omarchy + Hyprland), PoE2 through Steam/Proton
@@ -51,6 +52,9 @@ o.window("^chrome-127\\.0\\.0\\.1__-Default$", { workspace = "11 silent" })  -- 
 - **Loot filter**: download a filter from [NeverSink's PoE2 filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2), then
   `python3 src/make_filter.py "NeverSink's filter 2 - 1-REGULAR.filter"`. It is written to the game's filter folder in the Proton prefix; pick it in Options → UI.
 - Facts in `data/campaign.yaml` carry a source and `verified_1_0`; unverified ones show a warning on the panel.
+
+## Other builds
+Everything build-specific lives in `data/builds/ed-lich.yaml`: gem steps (`steps`), passive notables in order (`passives.milestones`), item stat weights (`item_weights`) and endgame targets per slot (`targets`). Copy it, edit it for your build, then run `python3 src/companion.py --build <your-file-name>` and `python3 src/build_tree.py data.json --build <your-file-name>` to plan its tree. The loot filter highlights are in `data/filter/lich-leveling.filter`.
 
 ## Tests
 `python3 -m unittest tests/test_companion.py`
