@@ -2,7 +2,7 @@
 
 > **Made entirely by AI.** All code, data files and docs here were written by AI (Anthropic's Claude, in Claude Code, with design advice from OpenAI Codex, xAI Grok and Google Antigravity). The repo owner takes no credit for it; they asked for it and shared it. Review it before you rely on it.
 >
-> **Not a fork.** No code was copied from another project. It *uses data* from the sources listed under Credits (GGG's official tree export, public build guides, and NeverSink's filter, which you download yourself).
+> **Not a fork, but not an original idea either.** No code was copied from another project, but the ideas come from existing community tools (see "Ideas borrowed from" below). It *uses data* from the sources listed under Credits.
 
 A second-monitor helper for **Path of Exile 2 (1.0)** on Linux. It watches the game's own log file and your clipboard, and shows live, on a page you keep open next to the game:
 
@@ -54,6 +54,15 @@ o.window("^chrome-127\\.0\\.0\\.1__-Default$", { workspace = "11 silent" })  -- 
 
 ## Tests
 `python3 -m unittest tests/test_companion.py`
+
+## Ideas borrowed from
+This project copies no code, but every main idea already existed in community tools, which were studied while designing it:
+- **Leveling guides that follow you by reading `Client.txt`**: [Exile Leveling](https://github.com/HeartofPhos/exile-leveling) (PoE1), [Piety](https://github.com/sethryder/piety), [XileHUD](https://github.com/XileHUD/poe_overlay), [Lechkolion's poe2-leveling-overlay](https://github.com/Lechkolion/poe2-leveling-overlay), [fb3k's poe2-leveling-companion](https://github.com/fb3k/poe2-leveling-companion) and [Lailloken's Exile-UI](https://github.com/Lailloken/Exile-UI).
+- **Passive tree progression from a build plan**: [Path of Building](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and Piety's tree view.
+- **Checking items with Ctrl+C**: price checkers such as [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) and Awakened PoE Trade before it.
+- **Build-specific loot filter highlights**: [NeverSink's filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) and FilterBlade.
+
+If you want a polished, maintained tool, use those. This is a small AI-made experiment.
 
 ## Credits
 - Passive tree data: Grinding Gear Games' official [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export) (1.0.0 preview).
